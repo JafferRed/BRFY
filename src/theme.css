@@ -1,0 +1,54 @@
+:root {
+	--theme: #c6b7a6;
+	--sub: #a7b8c9;
+	--accent: #c9bfb5;
+	--bg: #eeeae3;
+	--text: #121212;
+	--text-reverse: var(--bg);
+	--text-light: #4f565f;
+
+	--page-x: 2rem;
+	--nav-h: 86px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	scrollbar-color: #b5a492 transparent;
+	line-height: 1.25;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Inter', sans-serif;
+	height: 100vh;
+	width: 100vw;
+	overflow: hidden;
+}
+
+img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+section {
+	width: 100vw;
+	height: 100vh;
+}
+
+a {
+	text-decoration: none;
+	color: currentcolor;
+}
+
+.icon {
+	width: 100%;
+	height: 100%;
+}
+
+.icon path {
+	fill: var(--text);
+}
