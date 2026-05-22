@@ -1,14 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+
 :root {
 	--theme: #c6b7a6;
-	--sub: #a7b8c9;
-	--accent: #c9bfb5;
+	--sub: #c0c0c0;
+	--accent: #a49c97;
+	--main: #757d70;
 	--bg: #eeeae3;
 	--text: #121212;
 	--text-reverse: var(--bg);
-	--text-light: #4f565f;
+	--text-light: #12121280;
 
 	--page-x: 2rem;
-	--nav-h: 86px;
+	--page-y: 1.75rem;
+	--nav-h: 66px;
+	--max-width: 1400px;
+	--card-p: 1rem 1.25rem;
 }
 
 * {
@@ -22,7 +28,7 @@
 body {
 	background: var(--bg);
 	color: var(--text);
-	font-family: 'Inter', sans-serif;
+	font-family: 'Source Sans 3', 'Source Han Sans', sans-serif;
 	height: 100vh;
 	width: 100vw;
 	overflow: hidden;
@@ -35,7 +41,8 @@ img {
 }
 
 section {
-	width: 100vw;
+	position: relative;
+	width: 100%;
 	height: 100vh;
 }
 
@@ -44,7 +51,12 @@ a {
 	color: currentcolor;
 }
 
-.icon {
+.ico {
+	height: 100%;
+	aspect-ratio: 1/1;
+}
+
+svg {
 	width: 100%;
 	height: 100%;
 }

@@ -17,8 +17,6 @@
 			smoothWheel: true,
 		})
 
-		lenis.stop()
-
 		lenis.on('scroll', ScrollTrigger.update)
 
 		gsap.ticker.add((time) => {
@@ -28,6 +26,8 @@
 
 		window.lenis = lenis
 		isLoad.value = true
+
+		ScrollTrigger.refresh()
 	}
 
 	onMounted(async () => {
@@ -37,6 +37,7 @@
 
 		try {
 			await new Promise((res) => window.addEventListener('load', res))
+			await document.fonts.ready
 		} catch (error) {
 			console.error(error)
 		} finally {
@@ -57,6 +58,7 @@
 
 <style scoped lang="scss">
 	.router-wrapper {
-		height: 100vh;
+		max-width: var(--max-width);
+		margin: 0 auto;
 	}
 </style>
