@@ -3,25 +3,25 @@
 :root {
 	--theme: #c6b7a6;
 	--sub: #c0c0c0;
-	--accent: #a49c97;
-	--main: #757d70;
+	--accent: #757d70;
+	--main: #ffcc00;
 	--bg: #eeeae3;
-	--text: #121212;
+	--text: #1c1c1c;
 	--text-reverse: var(--bg);
-	--text-light: #12121280;
+	--text-light: #1c1c1c80;
 
-	--page-x: 2rem;
+	--page-x: 1.5rem;
 	--page-y: 1.75rem;
 	--nav-h: 66px;
 	--max-width: 1400px;
-	--card-p: 1rem 1.25rem;
+	--card-p: 1rem 1.5rem;
 }
 
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	scrollbar-color: #b5a492 transparent;
+	scrollbar-color: #c0c0c0 transparent;
 	line-height: 1.25;
 }
 
@@ -43,7 +43,7 @@ img {
 section {
 	position: relative;
 	width: 100%;
-	height: 100vh;
+	min-height: 100vh;
 }
 
 a {

@@ -17,7 +17,7 @@
 				关于
 			</router-link>
 			<router-link
-				to="/add"
+				to="/gallery"
 				class="link">
 				艺术画廊
 			</router-link>
@@ -37,7 +37,9 @@
 
 	<section class="menu">
 		<div class="menu-intro">
-			<h2 id="_menu_intro_title">{{ appName }}</h2>
+			<h2 id="_menu_intro_title">
+				{{ appName }}
+			</h2>
 		</div>
 
 		<div class="menu-outro">
@@ -62,7 +64,9 @@
 					:class="`line-${index + 2}`">
 					<div class="line-col-1"></div>
 					<div class="line-col-2">
-						<h1>{{ 1 + (index + 1) * 0.1 }}</h1>
+						<h1>
+							{{ 1 + (index + 1) * 0.1 }}
+						</h1>
 					</div>
 					<div class="line-col-3"></div>
 				</div>
@@ -71,11 +75,12 @@
 					<div
 						class="line-inner"
 						id="_line_inner">
-						<strong>欢迎来到BR兄弟会</strong>
+						<strong>欢迎来到BR.兄弟会</strong>
 						<div
 							class="ico"
 							v-html="arrowSvg"></div>
 					</div>
+
 					<div class="line-col-1">
 						<h3
 							class="line-load"
@@ -100,7 +105,7 @@
 			<h2 class="hero-title">
 				我们志同道合
 				<br />
-				皆因热爱所玩的游戏
+				皆因我们热爱游戏
 			</h2>
 			<div class="hero-bg">
 				<img
@@ -151,8 +156,8 @@
 				<div class="article-air">
 					<div class="img">
 						<img
-							src="@/assets/Home/beast.jpg"
-							alt="beast" />
+							src="@/assets/Home/draw.jpg"
+							alt="⛰️" />
 					</div>
 				</div>
 				<article>
@@ -192,7 +197,9 @@
 				<div
 					class="grid-card"
 					v-for="(item, index) in gridCards"
-					:class="{ active: item.isActive }">
+					:class="{
+						active: item.isActive,
+					}">
 					<div class="img">
 						<img
 							:src="item.imgSrc"
@@ -206,7 +213,9 @@
 							</span>
 						</div>
 					</div>
-					<strong>{{ item.title }}</strong>
+					<strong>
+						{{ item.title }}
+					</strong>
 					<hgroup>
 						<div
 							class="grid-dec"
@@ -236,7 +245,7 @@
 				id="_skin">
 				<h1 class="midtro-title">
 					<span>
-						还为每位成员打造
+						为每位成员打造
 						<br />
 						“定制皮肤”
 					</span>
@@ -289,6 +298,7 @@
 						<span>1</span>
 						<span>2</span>
 						<span>3</span>
+						<span>4</span>
 					</div>
 					<div class="midtro-article">
 						<div class="article-air">
@@ -302,6 +312,9 @@
 								<img
 									src="@/assets/Home/books/book-3.jpg"
 									alt="3" />
+								<img
+									src="@/assets/Home/books/book-4.jpg"
+									alt="4" />
 							</div>
 						</div>
 
@@ -324,25 +337,158 @@
 				</div>
 			</section>
 		</div>
+
+		<section class="midtro-point">
+			<h1 class="midtro-title">
+				<span>
+					我们喜欢有以下
+					<br />
+					特点的成员：
+				</span>
+				<span>1.5</span>
+			</h1>
+			<div class="point">
+				<div class="point-air">
+					<div class="point-img">
+						<img
+							src="/favicon.png"
+							alt="point" />
+					</div>
+				</div>
+				<div class="point-content">
+					<p>
+						<span>(A)</span>
+						<span>成长潜力</span>
+						<span>愿意提升，未来可期</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(B)</span>
+						<span>独特优势</span>
+						<span>口碑出众，技术独特，</span>
+					</p>
+					<p>
+						<span></span>
+						<span></span>
+						<span>风格鲜明有辨识度</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(C)</span>
+						<span>易融入、好配合</span>
+						<span>无需高门槛，轻松上手</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(D)</span>
+						<span>实力靠谱</span>
+						<span>操作稳定，贡献突出</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(E)</span>
+						<span>长期稳定</span>
+						<span>活跃时长≥5年优先</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(F)</span>
+						<span>人品优秀</span>
+						<span>团队意识强，重情义守价值观</span>
+					</p>
+					<p></p>
+					<p></p>
+					<p>
+						<span>(G)</span>
+						<span>愿意学习技术</span>
+						<span>愿意接受指导，提升游戏技术</span>
+					</p>
+					<p>
+						<span></span>
+						<span></span>
+						<span>与团队共同进步</span>
+					</p>
+					<p></p>
+					<p></p>
+				</div>
+			</div>
+		</section>
+
+		<section class="midtro-join">
+			<h1 class="midtro-title">
+				<span>怎么加入</span>
+				<span>1.6</span>
+			</h1>
+			<div class="join">
+				<div class="dec-number">END</div>
+				<strong>
+					若你犹豫是否加入 BR 兄弟会
+					<br />
+					不妨大胆提交申请
+				</strong>
+				<div class="join-btns">
+					<div class="see">
+						<div
+							class="ico"
+							v-html="emailSvg"></div>
+						<p>发送邮件</p>
+						<div class="arrow-right">→</div>
+					</div>
+					<div class="see">
+						<div
+							class="ico"
+							v-html="phoneSvg"></div>
+						<p>联系我们</p>
+						<div class="arrow-right">→</div>
+					</div>
+				</div>
+			</div>
+			<div class="lines">
+				<div class="line line-1"></div>
+				<div class="line line-2"></div>
+				<div class="line line-3"></div>
+				<div class="line line-4"></div>
+				<div class="line line-5">
+					<span>Gather for games, bond as brothers.</span>
+					<span>Stay true to passion, stand side by side.</span>
+					<span>&copy;2026</span>
+				</div>
+				<div class="line line-6"></div>
+			</div>
+		</section>
 	</div>
 
-	<section></section>
+	<div class="outro">
+		<n-marquee>
+			<h1>{{ appName }} - Team&nbsp;&nbsp;&nbsp;&nbsp;</h1>
+		</n-marquee>
+
+		<Footer />
+	</div>
 </template>
 
 <script setup>
+	import { NMarquee } from 'naive-ui'
+	import phoneSvg from '@/assets/Home/phone.svg?raw'
 	import emptySvg from '@/assets/Home/empty.svg?raw'
 	import smileSvg from '@/assets/Home/smile.svg?raw'
 	import notSmileSvg from '@/assets/Home/not-smile.svg?raw'
 	import seeSvg from '@/assets/Home/see.svg?raw'
 	import emailSvg from '@/assets/Home/email.svg?raw'
 	import arrowSvg from '@/assets/Home/arrow-down.svg?raw'
+	import Footer from '@/components/Footer/Footer.vue'
 	import init from './script.js'
 	import { onMounted, onUnmounted, ref } from 'vue'
 
 	const appName = import.meta.env.VITE_NAME
 	const initObj = ref(null)
 
-	const news = ['下北泽2.0', '篝火晚会']
+	const news = ['下北泽2.0', '篝火晚会', '···']
 
 	const cardImages = Object.values(
 		import.meta.glob('/src/assets/Home/cards/*.{png,jpg}', {
@@ -378,7 +524,7 @@
 		},
 		{
 			imgSrc: cardImages[1],
-			title: 'BR兄弟会',
+			title: 'BR.兄弟会',
 			descList: [
 				'快速集结志同道合好友',
 				'相处轻松自在无束缚',

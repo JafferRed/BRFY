@@ -4,6 +4,8 @@ import { SplitText } from 'gsap/SplitText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export default () => {
+	let destroy = null
+
 	const ctx = gsap.context(() => {
 		const ease = 'hop'
 		CustomEase.create('hop', '.8, 0, .3, 1')
@@ -31,13 +33,37 @@ export default () => {
 		const h2LineContainers = _lines.querySelectorAll('.line h2')
 
 		splitTextElements(
-			[_menu_intro_title, h2LineContainers, _line_load],
+			[_menu_intro_title, h2LineContainers, _line_load, _app_name],
 			'chars'
 		)
 
+		const appNameChars = _app_name.querySelectorAll('.char span')
 		const menuIntroTitleChars = _menu_intro_title.querySelectorAll('.char span')
 		const h2LineChars = _lines.querySelectorAll('h2 .char span')
 		const h3LineLoadChars = _lines.querySelectorAll('h3 .char span')
+
+		let isMove = false
+
+		_app_name.addEventListener('mousemove', () => {
+			if (isMove) return
+			isMove = true
+			gsap.to(appNameChars, {
+				x: (i) => i * 8,
+				duration: 0.8,
+				ease,
+				onComplete: () => {
+					gsap.to(appNameChars, {
+						x: 0,
+						stagger: 0.05,
+						duration: 0.8,
+						ease,
+						onComplete: () => {
+							isMove = false
+						},
+					})
+				},
+			})
+		})
 
 		const tlOnly = gsap.timeline()
 		tlOnly
@@ -163,8 +189,9 @@ export default () => {
 
 		const config = {
 			intro: 0.35,
-			midtro: 0.5,
-			outro: 0.65,
+			midtro: 0.45,
+			outro: 0.6,
+			end: 0.95,
 		}
 
 		// skin要的材料
@@ -182,8 +209,8 @@ export default () => {
 			})
 		})
 
-		const skinWidth = _skin.getBoundingClientRect().width
-		const skinGap = window.innerWidth * 0.025
+		let skinWidth = _skin.getBoundingClientRect().width
+		let skinGap = window.innerWidth * 0.025
 
 		const signaturePath = _signature.querySelector('path')
 		const pathLength = signaturePath.getTotalLength()
@@ -196,10 +223,11 @@ export default () => {
 		const decNumberContainers = _books.querySelectorAll('.dec-number span')
 		const imgContainers = _books.querySelectorAll('.img-containers img')
 		const booksMap = new Map()
+		const booksNumber = 4
 
 		decNumberContainers.forEach((el, i) => {
 			const y = i * 100
-			const count = (i + 1) / 3
+			const count = (i + 1) / booksNumber
 
 			booksMap.set(i, {
 				i,
@@ -225,7 +253,7 @@ export default () => {
 		ScrollTrigger.create({
 			trigger: _skin_and_books,
 			start: 'top top',
-			end: `=+${window.innerHeight * 6}`,
+			end: `=+${window.innerHeight * 8}`,
 			pin: true,
 			onUpdate: (self) => {
 				const progress = self.progress
@@ -309,7 +337,7 @@ export default () => {
 				const booksProgress = gsap.utils.clamp(
 					0,
 					1,
-					gsap.utils.mapRange(config.outro, 1, 0, 1, progress)
+					gsap.utils.mapRange(config.outro, config.end, 0, 1, progress)
 				)
 
 				booksMap.forEach((item) => {
@@ -361,7 +389,7 @@ export default () => {
 					gsap.to(_book_title, {
 						opacity: 1,
 						y: 0,
-						duration: 1,
+						scale: 1.4,
 					})
 				}
 
@@ -369,23 +397,21 @@ export default () => {
 					isTextShow = false
 					gsap.to(_book_title, {
 						opacity: 0,
-						y: 60,
-						duration: 1,
+						y: 40,
+						scale: 1.4,
 					})
 				}
 			},
-			onEnterBack: () => {},
-			onLeave: () => {},
 		})
 
 		tlOnly.call(() => {
 			ScrollTrigger.refresh()
 		})
-	})
 
-	const destroy = () => {
-		ctx.revert()
-	}
+		destroy = () => {
+			ctx.revert()
+		}
+	})
 
 	return {
 		destroy,

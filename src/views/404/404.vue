@@ -71,12 +71,13 @@
 
 <style scoped>
 	.not-found {
-		min-height: 100vh;
+		left: 0;
+		position: fixed;
+		height: 100vh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		position: relative;
-		overflow: hidden;
 		padding: 2rem;
 	}
 
@@ -142,7 +143,6 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-		overflow: hidden;
 	}
 
 	.circle {
